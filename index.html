@@ -3,122 +3,718 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moda Mağazası | Trend Ürünler</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Mağaza Adı - Online Alışveriş</title>
+    <style>
+        /* === CSS KODLARI BAŞLANGICI === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h2 {
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-icons span {
+            margin-left: 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .nav-icons span:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .shop-now-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .shop-now-btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 5rem 10%;
+            text-align: center;
+        }
+
+        .categories h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        /* Products */
+        .products {
+            padding: 5rem 10%;
+            background: white;
+        }
+
+        .products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .discount {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .price {
+            margin: 1rem 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .new-price {
+            color: #ff6b6b;
+        }
+
+        .add-to-cart {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 5rem 10%;
+            background: #f8f9fa;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature span {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1999;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 2rem 0;
+            color: #333;
+        }
+
+        .checkout-btn {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #5a6fd8;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 10% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                height: 50vh;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .category-grid,
+            .product-grid,
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* === CSS KODLARI SONU === */
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <!-- === HTML KODLARI BAŞLANGICI === -->
+    <header>
+        <nav class="navbar">
             <div class="logo">
-                <h2>MODA<span>STORE</span></h2>
+                <h2>🛍️ MAĞAZAM</h2>
             </div>
-            <ul class="nav-menu">
+            <ul class="nav-links">
                 <li><a href="#home">Ana Sayfa</a></li>
                 <li><a href="#products">Ürünler</a></li>
                 <li><a href="#categories">Kategoriler</a></li>
                 <li><a href="#about">Hakkımızda</a></li>
                 <li><a href="#contact">İletişim</a></li>
-                <li class="cart-icon">
-                    <a href="#cart"><i class="fas fa-shopping-cart"></i> 
-                    <span class="cart-count">0</span></a>
-                </li>
             </ul>
-        </div>
-    </nav>
+            <div class="nav-icons">
+                <span onclick="toggleSearch()">🔍</span>
+                <span onclick="toggleCart()">🛒</span>
+                <span onclick="toggleUser()">👤</span>
+            </div>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1>Yeni Sezon<br>Trendleri Keşfet</h1>
-            <p>%30'a varan indirimlerle yeni koleksiyonumuz sizlerle!</p>
-            <button class="shop-now-btn">Hemen Alışverişe Başla</button>
+            <h1>Yeni Sezon Fırsatları</h1>
+            <p>%50'e varan indirimlerle sınırlı süre!</p>
+            <button class="shop-now-btn" onclick="scrollToProducts()">Hemen Keşfet</button>
         </div>
     </section>
 
-    <!-- Featured Products -->
-    <section id="products" class="featured-products">
-        <div class="container">
-            <h2 class="section-title">Öne Çıkan Ürünler</h2>
-            <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://via.placeholder.com/300x300" alt="Ürün 1">
-                        <div class="product-overlay">
-                            <button class="quick-view">Hızlı Görünüm</button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Klasik Beyaz Gömlek</h3>
-                        <p class="product-price">₺299,99 <span class="old-price">₺399,99</span></p>
-                        <button class="add-to-cart">Sepete Ekle</button>
-                    </div>
-                </div>
-
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://via.placeholder.com/300x300" alt="Ürün 2">
-                        <div class="product-overlay">
-                            <button class="quick-view">Hızlı Görünüm</button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Slim Fit Kot Pantolon</h3>
-                        <p class="product-price">₺459,99</p>
-                        <button class="add-to-cart">Sepete Ekle</button>
-                    </div>
-                </div>
-
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://via.placeholder.com/300x300" alt="Ürün 3">
-                        <div class="product-overlay">
-                            <button class="quick-view">Hızlı Görünüm</button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Deri Ceket</h3>
-                        <p class="product-price">₺799,99 <span class="old-price">₺999,99</span></p>
-                        <button class="add-to-cart">Sepete Ekle</button>
-                    </div>
-                </div>
-
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://via.placeholder.com/300x300" alt="Ürün 4">
-                        <div class="product-overlay">
-                            <button class="quick-view">Hızlı Görünüm</button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Spor Ayakkabı</h3>
-                        <p class="product-price">₺599,99</p>
-                        <button class="add-to-cart">Sepete Ekle</button>
-                    </div>
-                </div>
+    <section class="categories">
+        <h2>Kategoriler</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('elektronik')">
+                <div class="category-icon">📱</div>
+                <h3>Elektronik</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('giyim')">
+                <div class="category-icon">👕</div>
+                <h3>Giyim</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('ev')">
+                <div class="category-icon">🏠</div>
+                <h3>Ev & Yaşam</h3>
+            </div>
+            <div class="category-card" onclick="filterCategory('spor')">
+                <div class="category-icon">⚽</div>
+                <h3>Spor</h3>
             </div>
         </div>
     </section>
 
-    <!-- Categories -->
-    <section id="categories" class="categories">
-        <div class="container">
-            <h2 class="section-title">Kategoriler</h2>
-            <div class="categories-grid">
-                <div class="category-card">
-                    <img src="https://via.placeholder.com/400x300" alt="Erkek Giyim">
-                    <div class="category-content">
-                        <h3>Erkek Giyim</h3>
-                        <button>Keşfet</button>
+    <section id="products" class="products">
+        <h2>Popüler Ürünler</h2>
+        <div class="product-grid" id="productGrid">
+            <!-- Ürünler JavaScript ile eklenecek -->
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <span>🚚</span>
+            <h3>Ücretsiz Kargo</h3>
+            <p>150₺ ve üzeri alışverişlerde</p>
+        </div>
+        <div class="feature">
+            <span>↩️</span>
+            <h3>Kolay İade</h3>
+            <p>30 gün içinde iade garantisi</p>
+        </div>
+        <div class="feature">
+            <span>🔒</span>
+            <h3>Güvenli Ödeme</h3>
+            <p>%100 güvenli alışveriş</p>
+        </div>
+        <div class="feature">
+            <span>📞</span>
+            <h3>7/24 Destek</h3>
+            <p>Müşteri hizmetleri</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🛍️ MAĞAZAM</h4>
+                <p>Güvenli alışverişin adresi. En kaliteli ürünler, en uygun fiyatlarla.</p>
+            </div>
+            <div class="footer-section">
+                <h4>HIZLI ERİŞİM</h4>
+                <ul>
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#products">Ürünler</a></li>
+                    <li><a href="#categories">Kategoriler</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>MÜŞTERİ HİZMETLERİ</h4>
+                <ul>
+                    <li><a href="#">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="#">İade & Değişim</a></li>
+                    <li><a href="#">Kargo Takibi</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>İLETİŞİM</h4>
+                <p>📧 info@magazam.com</p>
+                <p>📞 0850 000 0000</p>
+                <p>📍 İstanbul, Türkiye</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Mağazam. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Sepet Sidebar -->
+    <div class="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2>🛒 Sepetim</h2>
+        <div id="cartItems">
+            <p id="emptyCart">Sepetiniz boş</p>
+        </div>
+        <div class="cart-total" id="cartTotal">Toplam: ₺0</div>
+        <button class="checkout-btn" onclick="checkout()">Satın Al</button>
+    </div>
+    <!-- === HTML KODLARI SONU === -->
+
+    <script>
+        // === JAVASCRIPT KODLARI BAŞLANGICI ===
+        
+        // Ürün veritabanı
+        const products = [
+            {
+                id: 1,
+                name: "Akıllı Saat Pro",
+                price: 479,
+                oldPrice: 599,
+                category: "elektronik",
+                image: "⌚",
+                description: "Spor ve sağlık takibi"
+            },
+            {
+                id: 2,
+                name: "Kablosuz Kulaklık",
+                price: 299,
+                category: "elektronik", 
+                image: "🎧",
+                description: "Noise cancellation özellikli"
+            },
+            {
+                id: 3,
+                name: "Laptop Çantası",
+                price: 212,
+                oldPrice: 249,
+                category: "ev",
+                image: "💼",
+                description: "Su geçirmez laptop çantası"
+            },
+            {
+                id: 4,
+                name: "Spor Ayakkabı",
+                price: 399,
+                category: "spor",
+                image: "👟",
+                description: "Koşu ve spor için"
+            },
+            {
+                id: 5, 
+                name: "Premium Tişört",
+                price: 89,
+                category: "giyim",
+                image: "👕",
+                description: "%100 pamuk tişört"
+            },
+            {
+                id: 6,
+                name: "Kahve Makinesi",
+                price: 599,
+                category: "ev",
+                image: "☕",
+                description: "Otomatik kahve makinesi"
+            },
+            {
+                id: 7,
+                name: "Tablet",
+                price: 1299,
+                oldPrice: 1599,
+                category: "elektronik",
+                image: "📱",
+                description: "10 inç tablet"
+            },
+            {
+                id: 8,
+                name: "Spor Eşofman",
+                price: 199,
+                category: "spor", 
+                image: "👖",
+                description: "Rahat spor eşofman"
+            }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts(products);
+            updateCartCount();
+        });
+
+        // Ürünleri göster
+        function displayProducts(productsToShow) {
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = '';
+
+            if (productsToShow.length === 0) {
+                productGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem;">Bu kategoride ürün bulunamadı.</p>';
+                return;
+            }
+
+            productsToShow.forEach(product => {
+                const discount = product.oldPrice ? 
+                    Math.round((1 - product.price/product.oldPrice) * 100) : 0;
+
+                const productCard = `
+                    <div class="product-card">
+                        <div class="product-image">
+                            ${product.image}
+                            ${discount > 0 ? `<span class="discount">-%${discount}</span>` : ''}
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">${product.description}</p>
+                            <p class="price">
+                                ${product.oldPrice ? `<span class="old-price">₺${product.oldPrice}</span>` : ''}
+                                <span class="new-price">₺${product.price}</span>
+                            </p>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                🛒 Sepete Ekle
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="category-card">
-                    <img src="https://via.placeholder.com/400x300" alt="Kadın Giyim">
-                    <div class="category-content">
-                        <h3>Kadın Giyim</h3>
-                        <button>Ke
+                `;
+                productGrid.innerHTML += productCard;
+            });
+        }
+
+        // Kategori filtreleme
+        function filterCategory(category) {
+            currentCategory = category;
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(product => product.category === category);
+            displayProducts(filteredProducts);
+            
+            // Seçili kategoriye scroll
+            document.getElementById('products').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Sepete ekle
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            updateCartCount();
+            
+            // Bildirim efekti
+            showNotification(`${product.name} sepete eklendi!`);
+        }
+
+        // Sepeti güncelle
+        function updateCart() {
+      
